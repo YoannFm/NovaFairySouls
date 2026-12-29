@@ -1,0 +1,54 @@
+# Une liste par thème ; ajoute les tiens librement.
+# level : very-easy, easy, normal, hard... (voir question-levels dans difficulties.yml)
+# answers : réponses acceptées, sans tenir compte des majuscules ni des accents.
+# choices : facultatif, transforme la question en menu à cliquer. Une des answers doit y figurer.
+# hints : indices donnés un par un après une erreur, ou en écrivant « indice ».
+
+culture:
+  - {level: easy, text: "Combien de couleurs compte-t-on dans l'arc-en-ciel ?", answers: [7, sept]}
+  - {level: easy, text: "Quel animal est le symbole de la paix ?", answers: [colombe, la colombe], hints: ["C'est un oiseau blanc."]}
+  - {level: normal, text: "Qui a peint la Joconde ?", answers: [Léonard de Vinci, De Vinci, Vinci], choices: [Léonard de Vinci, Michel-Ange, Raphaël, Picasso]}
+  - {level: normal, text: "Combien de touches a un piano classique ?", answers: [88], choices: [66, 76, 88, 102]}
+  - {level: hard, text: "Qui a écrit « Les Misérables » ?", answers: [Victor Hugo, Hugo]}
+  - {level: hard, text: "Quel compositeur devenu sourd a écrit la 9e symphonie avec l'Ode à la joie ?", answers: [Beethoven, Ludwig van Beethoven]}
+
+minecraft:
+  - {level: easy, text: "Quel monstre explose près de toi ?", answers: [creeper, le creeper]}
+  - {level: easy, text: "Quelle pioche minimum faut-il pour récolter du diamant ?", answers: [Fer], choices: [Bois, Pierre, Fer, Diamant]}
+  - {level: normal, text: "Combien d'obsidiennes faut-il au minimum pour un portail du Nether ?", answers: [10, dix], hints: ["Les coins ne sont pas obligatoires."]}
+  - {level: normal, text: "Combien d'yeux de l'Ender faut-il pour remplir un portail de l'End vide ?", answers: [12, douze]}
+  - {level: hard, text: "Combien de blocs de fer faut-il pour une pyramide de balise complète ?", answers: [164], hints: ["9 + 25 + 49 + 81"]}
+  - {level: hard, text: "Quel est le niveau maximum de l'enchantement Tranchant à la table d'enchantement ou à l'enclume ?", answers: [5, V, cinq]}
+
+geographie:
+  - {level: easy, text: "Quelle est la capitale de la France ?", answers: [Paris]}
+  - {level: easy, text: "Quel est le plus grand océan ?", answers: [Pacifique], choices: [Atlantique, Pacifique, Indien, Arctique]}
+  - {level: normal, text: "Quelle est la capitale de l'Australie ?", answers: [Canberra], choices: [Sydney, Melbourne, Canberra, Perth]}
+  - {level: normal, text: "Quel pays a la forme d'une botte ?", answers: [Italie, l'Italie]}
+  - {level: hard, text: "Quelle est la capitale du Kazakhstan ?", answers: [Astana]}
+  - {level: hard, text: "Quel est le plus petit État du monde ?", answers: [Vatican, le Vatican]}
+
+histoire:
+  - {level: easy, text: "Quel peuple a construit les pyramides de Gizeh ?", answers: [Égyptiens, les Égyptiens], choices: [Romains, Égyptiens, Grecs, Vikings]}
+  - {level: normal, text: "En quelle année a eu lieu la prise de la Bastille ?", answers: [1789]}
+  - {level: normal, text: "Qui fut le premier homme à marcher sur la Lune ?", answers: [Neil Armstrong, Armstrong]}
+  - {level: hard, text: "En quelle année est tombé le mur de Berlin ?", answers: [1989]}
+  - {level: hard, text: "En quelle année Charlemagne a-t-il été couronné empereur ?", answers: [800]}
+
+sciences:
+  - {level: easy, text: "Quelle planète est surnommée la planète rouge ?", answers: [Mars], choices: [Mars, Vénus, Jupiter, Saturne]}
+  - {level: easy, text: "À quelle température l'eau bout-elle au niveau de la mer, en °C ?", answers: [100, 100 °C, 100°C]}
+  - {level: normal, text: "Quel est le symbole chimique de l'or ?", answers: [Au], choices: [Or, Au, Ag, Fe]}
+  - {level: normal, text: "Combien d'os a un squelette humain adulte ?", answers: [206], choices: [106, 206, 306, 406]}
+  - {level: hard, text: "Quel est le numéro atomique du carbone ?", answers: [6, six]}
+  - {level: hard, text: "Quelle planète du système solaire a la journée la plus longue ?", answers: [Vénus]}
+
+# Thème utilisé par le type « riddle » : devinettes, logique, rébus, codes et messages à déchiffrer.
+riddles:
+  - {level: easy, text: "Plus j'ai de gardiens, moins je suis gardé. Moins j'ai de gardiens, plus je suis gardé. Qui suis-je ?", answers: [secret, un secret, le secret], hints: ["On me murmure.", "Je commence par un S."]}
+  - {level: easy, text: "J'ai des dents mais je ne mords pas. Qui suis-je ?", answers: [peigne, un peigne, le peigne], hints: ["Je sers le matin.", "Tes cheveux me connaissent bien."]}
+  - {level: normal, text: "Rébus : la deuxième note de la gamme, puis le jour juste avant. Quel mot, dit à voix haute, te sort du lit ?", answers: [réveille], hints: ["Lis les deux syllabes à voix haute."]}
+  - {level: normal, text: "Code secret : A=1, B=2, C=3... Quel mot donne 6 - 5 - 5 ?", answers: [fée, fee], hints: ["La sixième lettre est F."]}
+  - {level: normal, text: "Le père de Paul a trois fils : Riri, Fifi et... ?", answers: [Paul], hints: ["Relis la première partie de la phrase."]}
+  - {level: hard, text: "Message à déchiffrer (chaque lettre avance de 3) : DPH", answers: [ame, âme], hints: ["Recule chaque lettre de 3 dans l'alphabet.", "D devient A."]}
+  - {level: hard, text: "Trois interrupteurs, une seule ampoule dans une autre pièce, une seule visite. En plus de la lumière, que faut-il observer sur l'ampoule ?", answers: [chaleur, la chaleur, sa chaleur, température, sa température], hints: ["Allume le premier un long moment, puis éteins-le.", "Il faut la toucher."]}

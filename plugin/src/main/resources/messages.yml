@@ -1,0 +1,337 @@
+# Couleurs : &a ou &#RRGGBB. Un message est un texte, ou une section avec
+#   chat, title, subtitle, actionbar, sound: 'son;volume;hauteur', particle: 'NOM;quantité'
+# Mets '' pour couper une ligne. Une clé supprimée reprend sa valeur d'origine.
+prefix: '&d✦ &7'
+
+# --- Déroulement
+loading: '&eTa progression se charge, réessaie dans un instant.'
+not-ready: '&cCette Fairy Soul n''est pas encore prête. Un administrateur doit finir de la régler.'
+disabled: '&cCette Fairy Soul est désactivée.'
+busy: '&cTermine d''abord le défi de {soul}&c (ou écris « abandonner »).'
+already: {chat: '&aTu as déjà récupéré {soul}&a.', sound: 'block.amethyst_block.chime;1;1'}
+locked: {chat: '&cVerrouillée : {reason}', sound: 'block.chest.locked;1;1'}
+no-attempts: '&cTu as utilisé tes {max} tentatives.'
+no-retry: '&cTu n''as qu''un seul essai pour cette Fairy Soul.'
+cooldown: '&cRéessaie dans {seconds} s.'
+no-session: '&cTu n''as aucun défi en cours.'
+error: '&cUne erreur est survenue. Rien n''est perdu, préviens un administrateur.'
+menu-closed: '&eLe défi continue ! Reclique sur la tête pour y revenir, ou écris « abandonner ».'
+started: {title: '{soul}', subtitle: '&7Relève le défi !', sound: 'block.enchantment_table.use;1;1.2'}
+stage: '&7Étape &f{stage}/{stages} &7: &d{type}'
+success: {title: '&aRéussi !', subtitle: '&7en {time} s', sound: 'entity.player.levelup;1;1', particle: 'HAPPY_VILLAGER;30'}
+fail: {title: '&cÉchec', subtitle: '&7Tu y étais presque', sound: 'entity.villager.no;1;1', particle: 'SMOKE;20'}
+timeout: {title: '&cTemps écoulé', sound: 'block.beacon.deactivate;1;1'}
+abandon: '&7Défi abandonné.'
+collected: {chat: '&aTu récupères {soul}&a ! &7({collected}/{total})', sound: 'ui.toast.challenge_complete;1;1', particle: 'END_ROD;40'}
+bossbar: '&dTemps restant : &f{seconds} s'
+
+condition:
+  soul: '&cil te faut d''abord une autre Fairy Soul ({name}).'
+  count: '&cil te faut {value} Fairy Souls.'
+  category: '&ccontinue d''abord la catégorie {name}.'
+  stat: '&cil te manque une action à accomplir.'
+  wins: '&créussis d''abord {value} défis.'
+  challenge: '&créussis d''abord le défi {name}.'
+  level: '&cniveau {value} requis.'
+  permission: '&ctu n''as pas la permission.'
+  world: '&ctu n''es pas dans le bon monde.'
+  statistic: '&cil te manque une action à accomplir ({name} : {value}).'
+  any: '&caucune des conditions n''est remplie.'
+  all: '&ctoutes les conditions ne sont pas remplies.'
+  not: '&ctu ne peux pas la récupérer.'
+
+# --- Défis
+types:
+  tictactoe: Morpion
+  connect4: Puissance 4
+  rps: Pierre, feuille, ciseaux
+  memory: Mémoire
+  simon: Séquence
+  reflex: Réflexes
+  speed: Rapidité
+  puzzle: Taquin
+  lights: Éteins les lampes
+  sudoku: Sudoku
+  maze: Labyrinthe
+  guess: Nombre mystère
+  blocks: Chasse aux blocs
+  quiz: Questions
+  math: Calcul
+  sequence: Suite logique
+  riddle: Énigme
+
+duel:
+  draw: '&eÉgalité, on recommence !'
+rps:
+  round: '&7L''IA joue &f{ai}&7. Toi &a{player}&7 - &c{opponent}&7 IA, en {target} manches.'
+simon:
+  watch: '&eObserve les {length} couleurs...'
+  repeat: {actionbar: '&aÀ toi !', sound: 'block.note_block.pling;1;2'}
+guess:
+  start: '&eDevine un nombre entre &f{min}&e et &f{max}&e. {left} essais. Écris dans le chat.'
+  more: '&7C''est &aplus&7. Encore {left} essai(s).'
+  less: '&7C''est &cmoins&7. Encore {left} essai(s).'
+  invalid: '&cÉcris un nombre entre {min} et {max}.'
+  lost: '&7Le nombre était &f{answer}&7.'
+blocks:
+  start: '&eTrouve et clique sur les {total} blocs.'
+  found: {chat: '&aBloc trouvé ! &7({found}/{total})', sound: 'entity.experience_orb.pickup;1;1'}
+quiz:
+  question: '&7[{number}/{total}] &e{text}'
+  hint-available: '&8Écris « {word} » pour un indice.'
+  hint: '&bIndice : &f{text}'
+  no-hint: '&7Plus d''indice.'
+  good: {chat: '&aBonne réponse !', sound: 'entity.experience_orb.pickup;1;1'}
+  wrong: '&cNon. Encore {left} essai(s).'
+  failed: '&cMauvaise réponse.'
+
+# Noms des cases
+cells:
+  player: '&cToi'
+  ai: '&eIA'
+  rock: '&fPierre'
+  paper: '&fFeuille'
+  scissors: '&fCiseaux'
+  hidden: '&dRetourne-moi'
+  target: '&cClique !'
+  lamp-on: '&eAllumée'
+  lamp-off: '&8Éteinte'
+  sudoku-empty: '&7Clique pour changer'
+  scroll-up: '&eMonter'
+  scroll-down: '&eDescendre'
+  digit-less: '&cChiffre précédent'
+  digit-more: '&aChiffre suivant'
+  maze-player: '&dToi'
+  maze-exit: '&aSortie'
+
+# --- Menus
+menu:
+  title: '&8Fairy Souls'
+  admin-title: '&8Gestion des Fairy Souls'
+  game: '&8{type}'
+  previous: '&ePage précédente'
+  next: '&ePage suivante'
+  back: '&7Retour'
+  category-lore: ['&7Récupérées : &f{collected}/{total}', '&7Progression : &d{percentage}%', '', '&eClique pour voir']
+  collected-name: '{soul} &a✔'
+  collected-lore: ['&7Difficulté : &f{difficulty}', '&7Meilleur temps : &f{best} s', '&7Tentatives : &f{attempts}']
+  missing-name: '{soul}'
+  missing-lore: ['&7Difficulté : &f{difficulty}', '&7Tentatives : &f{attempts}', '&cÀ trouver']
+  admin-name: '{soul} &8({id})'
+  admin-lore: ['&7Catégorie : &f{category}', '&7Difficulté : &f{difficulty}', '&7Lieu : &f{location}', '&7Active : &f{enabled}', '', '&eClique pour modifier']
+
+# Configuration en jeu : /fairysouls admin
+admin:
+  hub: '&8Configuration'
+  souls: '&dFairy Souls'
+  souls-lore: ['&7Voir et modifier toutes les têtes']
+  create: '&aCréer une Fairy Soul ici'
+  create-lore: ['&7À ta place, ou sur la tête regardée.', '&7Tiens une tête en main pour copier sa texture.']
+  settings: '&dRéglages généraux'
+  settings-lore: ['&7Progression, effets, mots du chat, NovaProfil']
+  limits: '&dLimites'
+  limits-lore: ['&7Temps, tentatives, délais, abandon']
+  levels: '&dNiveaux de difficulté'
+  levels-lore: ['&7Réglages de chaque jeu et de l''IA, par niveau']
+  categories: '&dCatégories'
+  questions: '&dQuestions et énigmes'
+  global-rewards: '&dRécompenses communes'
+  global-rewards-lore: ['&7Ajoutées à celles de chaque Fairy Soul']
+  texts: '&dTextes, sons et particules'
+  symbols: '&dObjets des grilles'
+  reload: '&eRecharger les fichiers'
+  add: '&aAjouter'
+  texture: '&dTexture de la tête'
+  location: '&dDéplacer ici'
+  location-lore: ['&7À ta place, ou sur la tête regardée']
+  challenges: '&dDéfis'
+  challenges-lore: ['&7Joués à la suite']
+  conditions: '&dConditions'
+  conditions-lore: ['&7Toutes doivent être remplies']
+  rewards: '&dRécompenses'
+  try: '&bEssayer le défi'
+  try-lore: ['&7Rien n''est enregistré ni donné']
+  copy: '&dDupliquer'
+  advanced: '&8Éditeur avancé'
+  advanced-lore: ['&7Tout le fichier, clé par clé']
+  delete: '&cSupprimer'
+  delete-lore: ['&cMaj + clic droit pour confirmer', '&7La progression des joueurs est gardée']
+  yes: '&aoui'
+  no: '&cnon'
+
+condition-types: {soul: Autre Fairy Soul, count: Nombre de Fairy Souls, category: Catégorie, wins: Défis réussis, challenge: Mini-jeu réussi, level: Niveau d'expérience, permission: Permission, world: Monde, statistic: Action Minecraft, stat: Statistique personnalisée, all: Toutes ces conditions, any: Au moins une, not: Aucune de ces conditions}
+reward-types: {command: Commande, item: Objet, money: Argent, xp: Expérience, permission: Permission, message: Message, statistic: Statistique personnalisée, event: Événement pour les plugins}
+choices: {FAIL: échec avec récompenses d'échec, COUNT: compte une tentative, IGNORE: ne compte pas, PROFILE: par profil, ACCOUNT: par compte, HOLD: prévenir un administrateur, GIVE: redonner, replay: recommencer, win: victoire, lose: défaite, player: le joueur, ai: l'IA, success: réussite, fail: échec, add: additions, sub: soustractions, mul: multiplications, div: divisions, mixed: opérations combinées, equation: équations}
+
+# Noms des réglages dans les écrans de configuration
+fields:
+  name: Nom
+  enabled: Active
+  category: Catégorie
+  difficulty: Difficulté
+  settings: Réglages généraux
+  limits: Limites
+  time-seconds: Temps en secondes (0 = illimité)
+  max-attempts: Tentatives maximum
+  cooldown-seconds: Délai entre deux essais (s)
+  retry-after-fail: Réessayer après un échec
+  replay-after-success: Rejouer après la réussite
+  on-timeout: Si le temps expire
+  on-abandon: Si le joueur abandonne
+  on-disconnect: Si le joueur se déconnecte
+  fail-rewards: Récompenses d'échec par joueur (0 = toujours)
+  close-abandons: Fermer le menu abandonne
+  material: Objet affiché
+  text: Question
+  answers: Réponses acceptées
+  choices: Choix à cliquer
+  hints: Indices
+  level: Niveau
+  progress: Progression (redémarrage)
+  rewards-after-crash: Récompenses après un plantage
+  effects-chat: Messages du chat
+  effects-title: Titres
+  effects-actionbar: Barre d'action
+  effects-sound: Sons
+  effects-particle: Particules
+  effects-bossbar: Barre de temps
+  abandon-word: Mot pour abandonner
+  cancel-word: Mot pour annuler
+  default-texture: Texture par défaut
+  menu-missing-material: Objet des souls à trouver
+  top-size: Lignes du classement
+  history-size: Lignes de l'historique
+  novaprofil-lore: Lignes dans /profile
+  mistakes: Erreurs de l'IA (%)
+  depth: Coups anticipés par l'IA
+  draw: En cas d'égalité
+  first: Qui commence
+  skill: Force de l'IA (-100 à 100)
+  rounds: Manches à gagner
+  pairs: Paires
+  mistakes-allowed: Erreurs permises (0 = illimité)
+  show-millis: Durée d'affichage (ms)
+  colors: Couleurs
+  start: Longueur de départ
+  length: Longueur à atteindre
+  speed-millis: Vitesse (ms)
+  targets: Cibles
+  misses-allowed: Ratés permis
+  delay-millis: Attente maximum (ms)
+  window-millis: Temps pour cliquer (ms)
+  rows: Lignes de la grille
+  seconds: Temps (s)
+  size: Taille
+  shuffle: Mélanges
+  max-moves: Coups maximum (0 = illimité)
+  presses: Appuis de départ
+  holes: Cases vides
+  width: Largeur
+  height: Hauteur
+  min: Minimum
+  max: Maximum
+  guesses: Essais
+  blocks: Blocs à trouver
+  ordered: Dans l'ordre
+  themes: Thèmes
+  question-levels: Niveaux des questions
+  count: Nombre de questions
+  required: Bonnes réponses nécessaires
+  tries: Essais par question
+  random: Ordre au hasard
+  hint-word: Mot pour un indice
+  operations: Opérations
+  max-factor: Plus grand facteur
+  value: Valeur
+  target: Bloc ou monstre visé
+  message: Message si refusé
+  amount: Quantité
+  lore: Description
+  levels: En niveaux
+  when: Donnée en cas de
+  max-seconds: Seulement si fini en (s)
+  min-score: Score minimum (%)
+  difficulties: Seulement ces difficultés
+
+editor:
+  state-own: ['&7Valeur : &f{value}', '']
+  state-inherited: ['&7Valeur : &f{value} &8(par défaut)', '']
+  state-unset: ['&8Non défini', '']
+  reset-lore: ['&cF : revenir au défaut']
+  kind-b: ['&eClic : changer']
+  kind-n: ['&eGauche : + &8| &eDroit : -', '&eMaj : x10 &8| &eA/Q (jeter) : écrire']
+  kind-c: ['&eClic : choisir']
+  kind-m: ['&eClic : cocher']
+  kind-t: ['&eClic : écrire']
+  kind-l: ['&eClic : voir les lignes']
+  kind-i: ['&eClic : prendre l''objet en main', '&7Main vide : l''écrire']
+  kind-x: ['&eClic : prendre l''objet en main', '&7Main vide : l''écrire']
+  kind-p: ['&eClic : cliquer sur les blocs du monde']
+  texture-lore: ['&eClic : copier la tête en main', '&eClic droit : coller une texture']
+  element-lore: ['&7{value}', '', '&eClic : modifier', '&eMaj + clic : avancer', '&cMaj + clic droit : supprimer']
+  entry-lore: ['&7{value}', '&eClic : ouvrir', '&cMaj + clic droit : supprimer']
+  line-lore: ['&eClic : réécrire', '&cMaj + clic droit : supprimer']
+  record: '&eClique sur les blocs, puis écris &ffini&e dans le chat, ou « annuler ».'
+  recorded: '&aBloc {count} : &f{block}'
+  type-id: '&eÉcris un identifiant (minuscules, chiffres, - et _), ou « annuler ».'
+  type-texture: '&eColle la texture, ou écris « annuler ».'
+  type-question: '&eÉcris la question, ou « annuler ».'
+  type-answer: '&eÉcris la réponse, ou « annuler ».'
+  type-line: '&eÉcris la ligne, ou « annuler ».'
+  folder-lore: ['&7{value}', '', '&eClic : ouvrir', '&cMaj + clic droit : supprimer']
+  value-lore: ['&f{value}', '', '&eClic : changer', '&cMaj + clic droit : supprimer']
+  add: '&aAjouter'
+  add-map-lore: ['&7Dans le chat : &fclé: valeur', '&7Exemple : &ftime-seconds: 60']
+  add-list-lore: ['&7Dans le chat, une valeur ou', '&f{type: maze, difficulty: hard}']
+  type-value: '&eÉcris la nouvelle valeur de &f{key}&e, ou « annuler ».'
+  type-entry: '&eÉcris &fclé: valeur&e, ou « annuler ».'
+  type-item: '&eÉcris l''élément à ajouter, par exemple &f{type: maze, difficulty: hard}&e, ou « annuler ».'
+  invalid: '&cValeur invalide : {error}'
+
+# --- Commandes
+no-permission: '&cTu n''as pas la permission.'
+command-error: '&cImpossible : {error}'
+unknown-soul: '&cFairy Soul inconnue : {id}'
+unknown-player: '&cJoueur inconnu ou pas prêt : {player}'
+id-invalid: '&cIdentifiant : minuscules, chiffres, - et _ seulement.'
+id-taken: '&c{id} existe déjà.'
+place-occupied: '&cPlace-toi dans un bloc vide, ou regarde une tête déjà posée.'
+texture-invalid: '&cTexture illisible. Copie la « Value » de minecraft-heads.com, ou un lien textures.minecraft.net.'
+created: '&aFairy Soul &f{id}&a créée.'
+saved: '&aFairy Soul &f{id}&a enregistrée.'
+delete-confirm: '&eLa tête et ses réglages seront supprimés. Confirme avec &f/fairysouls delete {id} confirm'
+deleted: '&aFairy Soul &f{id}&a supprimée. La progression des joueurs est conservée.'
+reloaded: '&aConfiguration rechargée, {count} Fairy Soul(s).'
+done: '&aC''est fait.'
+already-has: '&eCe joueur l''a déjà récupérée.'
+
+stats:
+  - '&d✦ Fairy Souls de {player}'
+  - '&7Récupérées : &f{collected}/{total} &7({percentage}%), restantes : &f{remaining}'
+  - '&7Défis réussis : &a{wins}&7, échoués : &c{losses}&7, tentatives : &f{attempts}'
+  - '&7Meilleur temps : &f{best} s&7, moyenne : &f{average} s'
+top-title: '&d✦ Classement : &f{value}'
+top-line: '&e{rank}. &f{name} &7- &d{value}'
+top-line-collected: '&e{rank}. &f{name} &7- &d{value} &7({percentage}%)'
+top-empty: '&7Rien pour le moment.'
+history-title: '&d✦ Tes derniers défis'
+history-line: '&8{date} &f{soul} &7- {result} &7({time} s, {score}%)'
+trial: '&eEssai terminé : {result} &een {time} s. Rien n''a été enregistré.'
+unknown-type: '&cMode de jeu inconnu : &f{type}&c. Choix possibles : &f{types}'
+nothing-blocked: '&eAucune récompense bloquée pour cette Fairy Soul.'
+results: {SUCCESS: '&aréussi', FAIL: '&céchoué', TIMEOUT: '&ctemps écoulé', ABANDON: '&7abandonné', DISCONNECT: '&7interrompu'}
+
+help:
+  - '&d✦ NovaFairySouls'
+  - '&f/fairysouls &7- ta collection'
+  - '&f/fairysouls stats &7| &ftop [valeur] &7| &fhistory &7| &fabandon'
+help-admin:
+  - '&d✦ NovaFairySouls'
+  - '&f/fairysouls &7| &fstats [joueur] &7| &ftop [valeur] &7| &fhistory &7| &fabandon'
+  - '&f/fairysouls admin &7- toute la configuration en jeu'
+  - '&f/fairysouls create <id> [texture] &7- sur la tête regardée ou à ta place'
+  - '&f/fairysouls edit <id> [chemin valeur] &7| &flist &7| &fplace <id> &7| &ftexture <id> <texture>'
+  - '&f/fairysouls delete <id> confirm &7| &freload'
+  - '&f/fairysouls give <joueur> <id> [rewards] &7| &freset <joueur> <id|all>'
+  - '&f/fairysouls redeliver <joueur> <id> &7- récompenses bloquées par un plantage'
+  - '&f/fairysouls stat <joueur> <nom> <valeur>'

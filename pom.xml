@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>fr.novadev.novafairysouls</groupId>
+    <artifactId>novafairysouls-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>api</module>
+        <module>challenges</module>
+        <module>storage</module>
+        <module>core</module>
+        <module>bukkit</module>
+        <module>integrations</module>
+        <module>plugin</module>
+    </modules>
+
+    <properties>
+        <!-- Java 8 pour tout ce qui ne touche pas Minecraft : ces modules resserviront tels quels sur 1.7 et plus. -->
+        <maven.compiler.release>8</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <repositories>
+        <repository><id>spigot-repo</id><url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url></repository>
+        <repository><id>jitpack.io</id><url>https://jitpack.io</url></repository>
+        <repository><id>placeholderapi</id><url>https://repo.extendedclip.com/releases/</url></repository>
+    </repositories>
+
+    <dependencies>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><compilerArgs><arg>-Xlint:-options</arg></compilerArgs></configuration></plugin>
+                <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.1</version></plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

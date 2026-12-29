@@ -1,0 +1,6 @@
+# Une catégorie par clé : monde, zone, événement, thème... Une Fairy Soul s'y range avec « category: <clé> ».
+# conditions : exigées pour toutes les Fairy Souls de la catégorie (même format que dans souls/exemple.yml).
+default:
+  name: '&dFairy Souls'
+  material: AMETHYST_SHARD
+  conditions: []

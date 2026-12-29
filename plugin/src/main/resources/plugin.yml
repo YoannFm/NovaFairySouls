@@ -1,0 +1,24 @@
+name: NovaFairySouls
+version: '${project.version}'
+main: fr.novadev.novafairysouls.bukkit.FairySouls
+api-version: '1.21'
+folia-supported: true
+author: NovaDev
+description: Collection de Fairy Souls à récupérer en réussissant des défis.
+softdepend: [NovaProfil, PlaceholderAPI, Vault]
+libraries:
+  - org.mariadb.jdbc:mariadb-java-client:3.5.1
+
+commands:
+  fairysouls:
+    description: Collection et administration des Fairy Souls.
+    aliases: [fs, fairysoul]
+    permission: novafairysouls.use
+
+permissions:
+  novafairysouls.use:
+    description: Jouer et voir sa collection.
+    default: true
+  novafairysouls.admin:
+    description: Créer, modifier, attribuer et réinitialiser les Fairy Souls.
+    default: op

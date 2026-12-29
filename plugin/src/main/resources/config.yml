@@ -1,0 +1,115 @@
+# Une clé supprimée ici reprend sa valeur d'origine.
+
+# Avec NovaProfil : PROFILE = une progression par profil, ACCOUNT = une seule pour tous les profils du joueur.
+# Sans NovaProfil, c'est toujours par joueur. Changer ce réglage ne déplace pas les progressions existantes.
+# Demande un redémarrage.
+progress: PROFILE
+
+storage:
+  # YAML, SQLITE, MYSQL ou MARIADB. Demande un redémarrage.
+  type: SQLITE
+  host: localhost
+  port: 3306
+  database: novafairysouls
+  username: root
+  password: ''
+  options: useSSL=false&characterEncoding=utf8
+
+integrations:
+  NovaProfil: true
+  PlaceholderAPI: true
+  Vault: true
+
+novaprofil:
+  # Lignes ajoutées sous chaque profil dans /profile (NovaProfil 1.2.0 ou plus). [] pour ne rien afficher.
+  # {collected} {total} {remaining} {percentage} {wins} {losses} {attempts} {best}
+  lore:
+    - ''
+    - '&dFairy Souls : &f{collected}&7/&f{total} &7({percentage}%)'
+    - '&7Restantes : &f{remaining}'
+
+# Limites par défaut. Ordre de priorité : la Fairy Soul, puis sa difficulté (difficulties.yml), puis ici.
+limits:
+  # 0 = illimité
+  time-seconds: 120
+  max-attempts: 0
+  cooldown-seconds: 5
+  retry-after-fail: true
+  # Rejouer une Fairy Soul déjà récupérée. Seules les récompenses « when: replay » sont alors données.
+  replay-after-success: false
+  # FAIL = échec avec les récompenses d'échec, COUNT = compte une tentative, IGNORE = ne compte pas.
+  on-timeout: FAIL
+  on-abandon: COUNT
+  # Déconnexion ou changement de profil : COUNT ou IGNORE. Jamais de récompense.
+  on-disconnect: COUNT
+  # Nombre de fois où une Fairy Soul donne ses récompenses d'échec à un même joueur. 0 = à chaque échec.
+  fail-rewards: 1
+  # true : fermer le menu abandonne. false : le temps continue et la tête rouvre le défi.
+  close-abandons: false
+
+# Réglages communs à tous les niveaux, par type de défi.
+challenges:
+  quiz:
+    default-themes: [culture, minecraft, geographie, histoire, sciences]
+
+# Récompenses ajoutées à celles de chaque Fairy Soul (même format).
+global-rewards: []
+
+# Si le serveur plante pendant la remise des récompenses :
+# HOLD = prévient les administrateurs, qui décident avec /fairysouls redeliver. GIVE = les redonne (doublon possible).
+rewards-after-crash: HOLD
+
+# Coupe un type d'effet partout. Pour un seul message, vide sa ligne dans messages.yml.
+effects:
+  chat: true
+  title: true
+  actionbar: true
+  sound: true
+  particle: true
+  bossbar: true
+
+# Mots à écrire dans le chat.
+abandon-word: abandonner
+cancel-word: annuler
+
+top-size: 10
+history-size: 10
+date-format: dd/MM/yyyy HH:mm
+
+# Texture des nouvelles Fairy Souls : valeur base64 (minecraft-heads.com), lien textures.minecraft.net ou son code.
+default-texture: ''
+
+menu:
+  missing-material: GRAY_DYE
+
+# Matériaux des grilles. Une liste donne un matériau par numéro (couleurs, cartes...). AIR = case vide.
+symbols:
+  border: BLACK_STAINED_GLASS_PANE
+  empty: LIGHT_GRAY_STAINED_GLASS_PANE
+  player: RED_CONCRETE
+  ai: YELLOW_CONCRETE
+  rock: STONE
+  paper: PAPER
+  scissors: SHEARS
+  hidden: PURPLE_STAINED_GLASS_PANE
+  memory: [DIAMOND, EMERALD, GOLD_INGOT, IRON_INGOT, REDSTONE, LAPIS_LAZULI, COAL, QUARTZ, AMETHYST_SHARD, APPLE, CARROT, BREAD, CAKE, COOKIE, EGG, FEATHER, BONE, ARROW, BOW, SHIELD, BOOK, COMPASS, CLOCK, BUCKET, SADDLE, TNT, ENDER_PEARL]
+  color: [RED_WOOL, BLUE_WOOL, LIME_WOOL, YELLOW_WOOL, PURPLE_WOOL, ORANGE_WOOL, CYAN_WOOL, PINK_WOOL, BROWN_WOOL]
+  lit: GLOWSTONE
+  target: TARGET
+  tile: MAP
+  lamp-on: GLOWSTONE
+  lamp-off: GRAY_CONCRETE
+  sudoku-empty: LIGHT_GRAY_STAINED_GLASS_PANE
+  sudoku-fixed: [RED_TERRACOTTA, BLUE_TERRACOTTA, LIME_TERRACOTTA, YELLOW_TERRACOTTA, PURPLE_TERRACOTTA, ORANGE_TERRACOTTA, CYAN_TERRACOTTA, PINK_TERRACOTTA, BROWN_TERRACOTTA]
+  sudoku-player: [RED_CONCRETE, BLUE_CONCRETE, LIME_CONCRETE, YELLOW_CONCRETE, PURPLE_CONCRETE, ORANGE_CONCRETE, CYAN_CONCRETE, PINK_CONCRETE, BROWN_CONCRETE]
+  maze-wall: DEEPSLATE_BRICKS
+  maze-path: WHITE_STAINED_GLASS_PANE
+  maze-player: ENDER_PEARL
+  maze-exit: LIME_CONCRETE
+  scroll-up: ARROW
+  scroll-down: ARROW
+  digit-less: RED_DYE
+  digit: MAP
+  digit-more: LIME_DYE
+  question: WRITABLE_BOOK
+  choice: [RED_CONCRETE, BLUE_CONCRETE, LIME_CONCRETE, YELLOW_CONCRETE, PURPLE_CONCRETE, ORANGE_CONCRETE, CYAN_CONCRETE, PINK_CONCRETE, WHITE_CONCRETE]

@@ -1,0 +1,65 @@
+# Modèle complet. Le nom du fichier est l'identifiant (minuscules, chiffres, - et _).
+# En jeu : /fairysouls create <id> [texture], puis /fairysouls edit <id>. L'éditeur en jeu réécrit le fichier sans les commentaires.
+name: '&dFairy Soul exemple'
+enabled: false
+category: default
+# very-easy, easy, normal, hard, expert, ou un niveau ajouté dans difficulties.yml
+difficulty: normal
+# monde,x,y,z
+location: world,0,100,0
+# Texture de la tête : valeur base64 de minecraft-heads.com, lien textures.minecraft.net ou son code.
+texture: ''
+
+# Un ou plusieurs défis, à la suite. Types :
+#   tictactoe connect4 rps memory simon reflex speed puzzle lights sudoku maze guess blocks quiz math sequence riddle
+# Tout réglage de difficulties.yml peut être remplacé ici. « difficulty » change le niveau d'un seul défi.
+challenges:
+  - type: connect4
+    difficulty: hard
+  - type: quiz
+    themes: [minecraft, sciences]
+    count: 5
+    required: 3
+  # Énigme en plusieurs étapes, avec ses propres textes (possible aussi pour quiz et math)
+  - type: riddle
+    tries: 3
+    questions:
+      - text: 'Je tombe sans me faire mal. Qui suis-je ?'
+        answers: [pluie, la pluie]
+        hints: ['Regarde le ciel.', 'Prends un parapluie.']
+      - text: 'Et je suis blanche en hiver ?'
+        answers: [neige, la neige]
+  # Dans le monde : cliquer sur des blocs, dans l'ordre
+  # - {type: blocks, ordered: true, blocks: ['world,10,64,10', 'world,12,64,10']}
+
+# Remplace seulement ce que tu veux changer (voir « limits » dans config.yml).
+limits:
+  time-seconds: 300
+  max-attempts: 0
+
+# Toutes doivent être remplies. « message » est facultatif.
+conditions:
+  - {type: level, value: 5}
+  - {type: any, conditions: [{type: permission, name: rang.vip}, {type: count, value: 3}], message: '&cIl faut être VIP ou avoir 3 Fairy Souls.'}
+  # - {type: soul, name: autre_soul}           une autre Fairy Soul récupérée
+  # - {type: category, name: default, value: 5} 5 de cette catégorie (sans value : toutes)
+  # - {type: challenge, name: maze, value: 2}   2 labyrinthes réussis
+  # - {type: wins, value: 10}                   10 défis réussis
+  # - {type: world, name: [world, world_nether]}
+  # - {type: statistic, name: MINE_BLOCK, target: DIAMOND_ORE, value: 10}   statistique Minecraft
+  # - {type: stat, name: points, value: 5}      statistique personnalisée (récompense « statistic », API ou /fs stat)
+  # - {type: not, conditions: [...]}            et aussi « all »
+
+# when : success (défaut, une seule fois), fail ou replay.
+# Filtres : max-attempts, max-seconds, min-score (0 à 100), difficulties: [hard, expert]
+# Dans les textes : {player} {uuid} {soul} {id} {attempts} {time} {score} {difficulty}
+rewards:
+  - {type: command, value: 'say {player} a trouvé {soul} !'}
+  - {type: money, value: 500}
+  - {type: xp, value: 100}
+  - {type: item, value: 'diamond_sword[enchantments={sharpness:5}]', name: '&dLame féerique', lore: ['&7Trouvée en {time} s']}
+  - {type: item, value: diamond, amount: 3, max-seconds: 60}
+  - {type: permission, value: souls.exemple}
+  - {type: statistic, name: points, value: 1}
+  - {type: event, value: mon_evenement}
+  - {type: message, value: '&7Presque ! Réessaie.', when: fail}

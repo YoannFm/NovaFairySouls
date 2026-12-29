@@ -1,0 +1,101 @@
+# Préréglages par niveau. Chaque Fairy Soul (ou chaque défi) choisit son niveau et peut remplacer n'importe quelle valeur.
+# Tu peux ajouter tes propres niveaux. Aucun ordre n'est imposé entre les Fairy Souls.
+#
+# mistakes : % de coups joués au hasard par l'IA. depth : coups anticipés (7 au plus). skill : 100 = contre toujours tes habitudes, -100 = te laisse gagner.
+# time-seconds dans un défi : son temps, si la Fairy Soul n'en fixe pas. Les temps de plusieurs défis s'ajoutent.
+# draw (égalité) : replay, win ou lose. Une IA à 0 erreur est imbattable au morpion : garde « win » dans ce cas.
+
+very-easy:
+  limits: {time-seconds: 180}
+  tictactoe: {mistakes: 100, draw: replay, first: player}
+  connect4: {mistakes: 60, depth: 1, draw: replay, first: player}
+  rps: {skill: -60, rounds: 2}
+  memory: {pairs: 4, mistakes-allowed: 0, show-millis: 1000}
+  simon: {colors: 3, start: 2, length: 3, speed-millis: 1000}
+  reflex: {targets: 8, misses-allowed: 3, delay-millis: 1500, window-millis: 2200, rows: 3}
+  speed: {targets: 10, seconds: 20, misses-allowed: 5, rows: 3}
+  puzzle: {size: 2, shuffle: 3, max-moves: 0}
+  lights: {size: 3, presses: 1}
+  sudoku: {size: 4, holes: 4}
+  maze: {width: 7, height: 7, max-moves: 0}
+  guess: {min: 1, max: 10, guesses: 6}
+  math: {operations: [add], min: 1, max: 10, max-factor: 5, count: 2, required: 2, tries: 3}
+  sequence: {min: 1, max: 5, max-factor: 3, count: 1, tries: 3}
+  quiz: {count: 2, required: 2, tries: 1, question-levels: [easy]}
+  riddle: {count: 1, tries: 6, question-levels: [easy]}
+
+easy:
+  limits: {time-seconds: 150}
+  tictactoe: {mistakes: 60, draw: replay, first: player}
+  connect4: {mistakes: 36, depth: 2, draw: replay, first: player}
+  rps: {skill: -20, rounds: 2}
+  memory: {pairs: 6, mistakes-allowed: 0, show-millis: 1000}
+  simon: {colors: 4, start: 2, length: 4, speed-millis: 800}
+  reflex: {targets: 8, misses-allowed: 2, delay-millis: 1500, window-millis: 1600, rows: 3}
+  speed: {targets: 15, seconds: 20, misses-allowed: 4, rows: 3}
+  puzzle: {size: 3, shuffle: 6, max-moves: 0}
+  lights: {size: 3, presses: 2}
+  sudoku: {size: 4, holes: 7}
+  maze: {width: 11, height: 11, max-moves: 0}
+  guess: {min: 1, max: 20, guesses: 6}
+  math: {operations: [add, sub], min: 1, max: 20, max-factor: 10, count: 3, required: 2, tries: 2}
+  sequence: {min: 1, max: 10, max-factor: 4, count: 2, tries: 2}
+  quiz: {count: 3, required: 2, tries: 1, question-levels: [easy]}
+  riddle: {count: 1, tries: 5, question-levels: [easy]}
+
+normal:
+  limits: {time-seconds: 120}
+  tictactoe: {mistakes: 30, draw: replay, first: player}
+  connect4: {mistakes: 18, depth: 3, draw: replay, first: player}
+  rps: {skill: 30, rounds: 3}
+  memory: {pairs: 8, mistakes-allowed: 15, show-millis: 1000}
+  simon: {colors: 4, start: 2, length: 6, speed-millis: 650}
+  reflex: {targets: 8, misses-allowed: 2, delay-millis: 1500, window-millis: 1200, rows: 3}
+  speed: {targets: 20, seconds: 20, misses-allowed: 4, rows: 3}
+  puzzle: {size: 3, shuffle: 40, max-moves: 0}
+  lights: {size: 3, presses: 4}
+  sudoku: {size: 4, holes: 10, time-seconds: 180}
+  maze: {width: 15, height: 15, max-moves: 0}
+  guess: {min: 1, max: 50, guesses: 7}
+  math: {operations: [add, sub, mul], min: 1, max: 50, max-factor: 10, count: 3, required: 2, tries: 2}
+  sequence: {min: 1, max: 10, max-factor: 6, count: 2, tries: 2}
+  quiz: {count: 3, required: 2, tries: 1, question-levels: [easy, normal]}
+  riddle: {count: 1, tries: 4, question-levels: [easy, normal]}
+
+hard:
+  limits: {time-seconds: 90}
+  tictactoe: {mistakes: 10, draw: win, first: player}
+  connect4: {mistakes: 6, depth: 4, draw: replay, first: player}
+  rps: {skill: 70, rounds: 3}
+  memory: {pairs: 12, mistakes-allowed: 15, show-millis: 1000}
+  simon: {colors: 6, start: 2, length: 8, speed-millis: 500}
+  reflex: {targets: 8, misses-allowed: 1, delay-millis: 1500, window-millis: 900, rows: 3}
+  speed: {targets: 25, seconds: 18, misses-allowed: 3, rows: 3}
+  puzzle: {size: 4, shuffle: 120, max-moves: 0, time-seconds: 300}
+  lights: {size: 4, presses: 6}
+  sudoku: {size: 6, holes: 16, time-seconds: 400}
+  maze: {width: 21, height: 21, max-moves: 0}
+  guess: {min: 1, max: 100, guesses: 7}
+  math: {operations: [mul, div, mixed, sequence], min: 1, max: 100, max-factor: 12, count: 4, required: 3, tries: 1}
+  sequence: {min: 1, max: 20, max-factor: 9, count: 3, tries: 1}
+  quiz: {count: 4, required: 3, tries: 1, question-levels: [normal, hard]}
+  riddle: {count: 2, tries: 3, question-levels: [normal, hard]}
+
+expert:
+  limits: {time-seconds: 75}
+  tictactoe: {mistakes: 0, draw: win, first: player}
+  connect4: {mistakes: 0, depth: 6, draw: replay, first: player}
+  rps: {skill: 100, rounds: 3}
+  memory: {pairs: 15, mistakes-allowed: 14, show-millis: 1000}
+  simon: {colors: 9, start: 2, length: 10, speed-millis: 350}
+  reflex: {targets: 8, misses-allowed: 0, delay-millis: 1500, window-millis: 650, rows: 3}
+  speed: {targets: 30, seconds: 16, misses-allowed: 2, rows: 3}
+  puzzle: {size: 4, shuffle: 200, max-moves: 0, time-seconds: 600}
+  lights: {size: 5, presses: 9}
+  sudoku: {size: 9, holes: 40, time-seconds: 1200}
+  maze: {width: 31, height: 31, max-moves: 0, time-seconds: 240}
+  guess: {min: 1, max: 500, guesses: 9}
+  math: {operations: [mixed, equation, sequence], min: 1, max: 200, max-factor: 20, count: 5, required: 4, tries: 1}
+  sequence: {min: 1, max: 30, max-factor: 12, count: 3, tries: 1}
+  quiz: {count: 5, required: 4, tries: 1, question-levels: [hard]}
+  riddle: {count: 2, tries: 2, question-levels: [hard]}
