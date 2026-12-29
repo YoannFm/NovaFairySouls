@@ -1,3 +1,5 @@
+<img src=".github/icone.png" alt="Icône de NovaFairySouls" width="128">
+
 # NovaFairySouls
 
 Des têtes à trouver, chacune avec un défi à réussir. Spigot, Paper et Folia 1.21 et plus, Java 21.
