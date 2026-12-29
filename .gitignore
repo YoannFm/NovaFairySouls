@@ -2,4 +2,4 @@ target/
 .idea/
 *.iml
 
-docs/build/doc.tex
+docs/

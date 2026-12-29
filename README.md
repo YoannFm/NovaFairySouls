@@ -77,10 +77,6 @@ api.registerChallenge("mon_jeu", (params, random) -> new MonJeu(params));
 
 Les quatre premiers sont en Java 8 : pour viser 1.7 à 1.20, il suffira d'une autre version du module `bukkit`.
 
-## Documentation
-
-PDF complet : `docs/pdf/NovaFairySouls - Documentation complete.pdf`. Les chapitres sont dans `docs/complete/fr`. Pour le reconstruire, avec pandoc et XeLaTeX (MiKTeX) : `python docs/build/build_complete.py`.
-
 ## Compilation
 
 NovaProfil 1.2.0 doit être dans le dépôt Maven local (`mvn install` dans son dossier), puis :
@@ -90,3 +86,7 @@ mvn package
 ```
 
 Le jar est `plugin/target/NovaFairySouls-1.0.0.jar`.
+
+## Licence
+
+Copyright (C) 2026 NovaDev. Logiciel libre sous licence [GNU GPL version 3](LICENSE), fourni sans aucune garantie.
